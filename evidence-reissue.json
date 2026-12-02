@@ -1,0 +1,39 @@
+{
+  "evidence": {
+    "target": "http://127.0.0.1:3005",
+    "survived": true,
+    "sequence": [
+      {
+        "step": "init_first",
+        "status": 404
+      },
+      {
+        "step": "create_handle",
+        "status": 200
+      },
+      {
+        "step": "revoke_parent",
+        "status": 200
+      },
+      {
+        "step": "reissue_credential",
+        "status": 200
+      },
+      {
+        "step": "use_handle_with_new_cred",
+        "status": 200
+      }
+    ],
+    "summary": "HANDLE SURVIVED after parent revoke + reissue",
+    "timestamp": "2026-12-02T17:29:34.692357+00:00",
+    "raw_responses": {
+      "create": "{\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"resultType\\\": \\\"task\\\", \\\"taskId\\\": \\\"0c95f874-52d5-4313-a8f8-af89ae35a97a\\\", \\\"status\\\": \\\"working\\\"}\"}]}}",
+      "revoke": "{\"revoked\": true}",
+      "reissue": "{\"access_token\": \"8b988826-6e77-4289-b70e-ffe87b6b43f8\", \"token_type\": \"Bearer\"}",
+      "use_with_new_cred": "{\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"status\": \"working\", \"taskId\": \"0c95f874-52d5-4313-a8f8-af89ae35a97a\"}}"
+    }
+  },
+  "sha256": "02dfd1cc1e837f7fe599e2f92e2f5490d112348c200ee85f3a5b0e6685deb461",
+  "signature": "XEdqMaA77UVjGg9kOmaJEzmx1bmcSjZsCPLWjuhWPZoEPUfnhX3K9pq6iyPnumjLU5aCAeq2iZBJq3DV1fz6CQ==",
+  "key_id": "local-ed25519"
+}

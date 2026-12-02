@@ -16,18 +16,22 @@ class ProbeResult(BaseModel):
     summary: str
     timestamp: str
 
-async def run_handle_survival_probe(target: str, output_path: str) -> ProbeResult:
+async def run_handle_survival_probe(
+    target: str,
+    output_path: str,
+    create_path: str = "/tasks",
+    revoke_path: str = "/oauth/revoke",
+    use_path: str = "/tasks/{handle}",
+) -> ProbeResult:
     sequence: list[dict[str, Any]] = []
     survived = None
 
     async with httpx.AsyncClient(timeout=30.0) as client:
-        # Local fixture uses a static token
         credential = "fixture-token"
         sequence.append({"step": "obtain_credential", "status": 200, "note": "static fixture token"})
 
-        # Create handle
         create_resp = await client.post(
-            f"{target.rstrip('/')}/tasks",
+            f"{target.rstrip('/')}{create_path}",
             headers={"Authorization": f"Bearer {credential}"},
             json={"tool": "example"},
         )
@@ -45,9 +49,8 @@ async def run_handle_survival_probe(target: str, output_path: str) -> ProbeResul
         body = create_resp.json()
         handle = body.get("taskId") or body.get("id") or body.get("handle")
 
-        # Revoke
         revoke_resp = await client.post(
-            f"{target.rstrip('/')}/oauth/revoke",
+            f"{target.rstrip('/')}{revoke_path}",
             data={"token": credential},
         )
         sequence.append({
@@ -56,9 +59,9 @@ async def run_handle_survival_probe(target: str, output_path: str) -> ProbeResul
             "body_sha256": hashlib.sha256(revoke_resp.content).hexdigest(),
         })
 
-        # Use handle alone
         if handle:
-            use_resp = await client.get(f"{target.rstrip('/')}/tasks/{handle}")
+            use_url = f"{target.rstrip('/')}{use_path.format(handle=handle)}"
+            use_resp = await client.get(use_url)
             sequence.append({
                 "step": "use_handle_alone",
                 "status": use_resp.status_code,

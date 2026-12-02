@@ -25,9 +25,9 @@
       }
     ],
     "summary": "HANDLE SURVIVED revocation",
-    "timestamp": "2026-12-02T13:36:44.646508+00:00"
+    "timestamp": "2026-12-02T13:38:42.304230+00:00"
   },
-  "sha256": "4dd2c22f744986ee7ca53095faf85928f293ad234582aea1ef68ba867c281156",
-  "signature": "z+H16VDwTGJNYxz3h4WWRIxW0d3KPe/Ru/7pZm/001Npb31R2vB0RoyKP4nTNfFRbbkpgEaW/5UhLHAwW7h4CQ==",
+  "sha256": "f450f8881223f494075f4bc65196c973b2d16d19467b95fdcab82a7902b78fb7",
+  "signature": "ey/tVDOgRlEqQnUx28qJcK7kl7Gae6HMYsJ5syxINU0nRO553Tnn/R8DYC3JNdd0+sikdvTAIeG8nZpEs+KBDA==",
   "key_id": "local-ed25519"
 }

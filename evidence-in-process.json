@@ -1,0 +1,13 @@
+{
+  "evidence": {
+    "scope": "in_process_fixture",
+    "description": "Task records survive revocation but lose authority to perform work",
+    "tests_passed": true,
+    "pytest_output": "..                                                                       [100%]\n2 passed in 0.01s",
+    "timestamp": "2026-12-02T17:44:54.620541+00:00",
+    "commit": "dd22e6f2c3dc5f23c3719cd09c370d9664a64fc4"
+  },
+  "sha256": "431c6afa39a50235174ee06cc10da4ec8d89559337ef211b272470469541386f",
+  "signature": "0WgX5791YT4tCvVYAZgz8xswdL1S5+4AsaB7jdbLxlYjkhqAygLs/E6InDAxW/2KckVGU8Pza0+A+b3CcBblAw==",
+  "key_id": "local-ed25519"
+}

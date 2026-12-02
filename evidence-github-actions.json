@@ -18,10 +18,10 @@
       }
     ],
     "summary": "HANDLE SURVIVED revocation",
-    "timestamp": "2026-12-02T18:58:15.478473+00:00",
+    "timestamp": "2026-12-02T18:59:41.753343+00:00",
     "notes": "GitHub Actions run ID remained accessible after parent token was replaced"
   },
-  "sha256": "326750dab075697273c98d2da597a6ce0dd1f927f6aebfd12e5961bf4e54567b",
-  "signature": "lnsLy6+vpUOoUqKxcRvTnXbV8JKPNM1WPLC3QQX6TQJgIxa82xfhS3HZKrYBySeZD8roEBSJkvVI8OyXvddlAA==",
+  "sha256": "16317eccb5febe476dc55a2c62c5a7c3882fbf40b3646cf35be0be562a707ee8",
+  "signature": "eXzxSRoGHEgu6kmD31eajU/LtXZm0NiMXE8Rw1Kty3BpdI3g/H0S1gJ5Zw2mLDP0/SY2z/nu5gLUXmimxEKmAw==",
   "key_id": "local-ed25519"
 }

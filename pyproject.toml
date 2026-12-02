@@ -12,6 +12,7 @@ dependencies = [
 dev = ["pytest", "pytest-asyncio"]
 [project.scripts]
 capability-probe = "capability_revocation_probe.cli:main"
+capability-verify = "capability_revocation_probe.verify:verify"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

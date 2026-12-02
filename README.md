@@ -40,3 +40,14 @@ You should see `HANDLE SURVIVED revocation` and a verified signature.
 ## Status
 
 Working end-to-end demonstration against a local MCP server that deliberately keeps task handles alive after revoke.
+
+## Real task-handle demo
+
+A minimal TypeScript server that returns proper taskIds was tested.
+The probe extracted the handle and reported:
+
+```
+HANDLE SURVIVED revocation/session drop
+```
+
+Signed evidence: evidence-ts-tasks.json

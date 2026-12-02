@@ -1,0 +1,23 @@
+{
+  "evidence": {
+    "target": "http://127.0.0.1:3004",
+    "survived": true,
+    "sequence": [
+      {
+        "step": "create",
+        "status": 200
+      },
+      {
+        "step": "use_handle_alone",
+        "status": 200
+      }
+    ],
+    "summary": "HANDLE SURVIVED revocation/session drop",
+    "timestamp": "2026-12-02T16:56:38.576204+00:00",
+    "raw_create_response": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"resultType\\\":\\\"task\\\",\\\"taskId\\\":\\\"fa4325e4-353a-49d6-b4c8-3f5f57ae063d\\\",\\\"status\\\":\\\"working\\\",\\\"createdAt\\\":\\\"2026-12-02T16:56:38.554Z\\\",\\\"lastUpdatedAt\\\":\\\"2026-12-02T16:56:38.555Z\\\",\\\"ttlMs\\\":60000,\\\"pollIntervalMs\\\":1000}\"}]}}",
+    "raw_check_response": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"resultType\\\":\\\"task\\\",\\\"taskId\\\":\\\"b21aa521-3d35-42b5-8048-7b5a414c86cf\\\",\\\"status\\\":\\\"working\\\",\\\"createdAt\\\":\\\"2026-12-02T16:56:38.570Z\\\",\\\"lastUpdatedAt\\\":\\\"2026-12-02T16:56:38.570Z\\\",\\\"ttlMs\\\":60000,\\\"pollIntervalMs\\\":1000}\"}]}}"
+  },
+  "sha256": "abfafcd25f033e26e209c6959be4ffd144222938b019e92b18fa435589da0431",
+  "signature": "VxWimWD+rQihEZmjFFLE+WVq54cCl3XB0KPbPkJCcoE6Q1f92aT36ieQGhY9pBfx1yxFUsZyaDs0dY9zqirwDw==",
+  "key_id": "local-ed25519"
+}

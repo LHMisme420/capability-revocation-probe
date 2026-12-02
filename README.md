@@ -54,21 +54,13 @@ Signed evidence: evidence-ts-tasks.json
 
 ## Verifying the in-process evidence
 
-The file evidence-in-process.json is a signed report of the in-process authorization tests.
+The file `evidence-in-process.json` is a signed report of the in-process authorization tests.
 
 Expected public key fingerprint (SHA-256 of the raw Ed25519 public key):
-
-```
-1b976c72b6400aeab7b8dd182cfd6fc020d2e22ee7b2411f6c3c111bd6cd7e
-```
-
-To verify, supply your own trusted copy of the public key and run the verification script shown in the project discussion.
-
-Confirm the fingerprint through an independently trusted channel before relying on the signature.
 
 ## Verifying the in-process evidence
 
-The file evidence-in-process.json is a signed report of the in-process authorization tests.
+The file `evidence-in-process.json` is a signed report of the in-process authorization tests.
 
 Expected public key fingerprint (SHA-256 of the raw Ed25519 public key):
 
@@ -76,6 +68,16 @@ Expected public key fingerprint (SHA-256 of the raw Ed25519 public key):
 1b976c72b6400aeab7b8dd182cfd6fc020d2e22ee7b2411f6c3c111bd6cd7e
 ```
 
-To verify, supply your own trusted copy of the public key and run the verification script shown in the project discussion.
+To verify:
+
+```bash
+python verify_evidence.py evidence-in-process.json --public-key /path/to/trusted/ed25519-public.pem
+```
+
+Or run the regression tests:
+
+```bash
+python -m pytest -q tests/test_verify_evidence.py
+```
 
 Confirm the fingerprint through an independently trusted channel before relying on the signature.

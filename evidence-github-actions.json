@@ -1,0 +1,27 @@
+{
+  "evidence": {
+    "target": "https://github.com/LHMisme420/handle-probe-test",
+    "handle": "46944061980",
+    "handle_type": "github_actions_run_id",
+    "survived": true,
+    "sequence": [
+      {
+        "step": "create_run_with_token_A",
+        "run_id": "46944061980"
+      },
+      {
+        "step": "revoke_token_A_and_login_token_B"
+      },
+      {
+        "step": "use_handle_with_token_B",
+        "result": "success"
+      }
+    ],
+    "summary": "HANDLE SURVIVED revocation",
+    "timestamp": "2026-12-02T18:58:15.478473+00:00",
+    "notes": "GitHub Actions run ID remained accessible after parent token was replaced"
+  },
+  "sha256": "326750dab075697273c98d2da597a6ce0dd1f927f6aebfd12e5961bf4e54567b",
+  "signature": "lnsLy6+vpUOoUqKxcRvTnXbV8JKPNM1WPLC3QQX6TQJgIxa82xfhS3HZKrYBySeZD8roEBSJkvVI8OyXvddlAA==",
+  "key_id": "local-ed25519"
+}

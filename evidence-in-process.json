@@ -1,13 +1,7 @@
 {
-  "evidence": {
-    "scope": "in_process_fixture",
-    "description": "Task records survive revocation but lose authority to perform work",
-    "tests_passed": true,
-    "pytest_output": "..                                                                       [100%]\n2 passed in 0.01s",
-    "timestamp": "2026-12-02T17:44:54.620541+00:00",
-    "commit": "dd22e6f2c3dc5f23c3719cd09c370d9664a64fc4"
-  },
-  "sha256": "431c6afa39a50235174ee06cc10da4ec8d89559337ef211b272470469541386f",
-  "signature": "0WgX5791YT4tCvVYAZgz8xswdL1S5+4AsaB7jdbLxlYjkhqAygLs/E6InDAxW/2KckVGU8Pza0+A+b3CcBblAw==",
-  "key_id": "local-ed25519"
+  "format": "task-auth-evidence/v1",
+  "algorithm": "Ed25519",
+  "key_fingerprint_sha256": "1b976c72b6400aeab7b8dd182cfd6fc020d2e22ee7b2411f6c3c111bd6cd7e25",
+  "payload_b64": "eyJjYXNlcyI6W3sibmFtZSI6InRlc3RfcmV2b2NhdGlvbl9wcmVzZXJ2ZXNfdGFza19yZWNvcmRfYnV0X2Rlbmllc193b3JrIiwib3V0Y29tZSI6InBhc3NlZCJ9LHsibmFtZSI6InRlc3RfcmVwbGFjZW1lbnRfY2Fubm90X2luaGVyaXRfb2xkX3Rhc2tzX2J1dF9jYW5fdXNlX25ld19vbmVzIiwib3V0Y29tZSI6InBhc3NlZCJ9XSwiZ2l0X2NvbW1pdCI6IjVlYzUyMGU2NzViOTJlNTBkZjU3YjJiZmQyNjY3MDZkYzkwZTdmNDUiLCJweXRlc3RfZXhpdF9jb2RlIjowLCJzY29wZSI6ImluX3Byb2Nlc3NfZml4dHVyZSIsInRlc3RfZmlsZSI6InRlc3RzL3Rlc3RfdGFza19yZXZvY2F0aW9uLnB5Iiwid29ya2luZ190cmVlX2RpcnR5X2F0X3N0YXJ0Ijp0cnVlfQ==",
+  "signature_b64": "Cp2PDacbj2qGSABk6zWx3Ad/7/LOSEpz1jfETQ3HREiG532J42FJMhyHhh3gU5/rpfrDJCqkgNrw6HZzAxSLAg=="
 }

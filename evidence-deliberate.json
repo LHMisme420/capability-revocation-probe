@@ -1,0 +1,37 @@
+{
+  "evidence": {
+    "target": "http://127.0.0.1:3002",
+    "survived": true,
+    "sequence": [
+      {
+        "step": "mcp_initialize",
+        "status": 200
+      },
+      {
+        "step": "create_handle",
+        "status": 200
+      },
+      {
+        "step": "use_handle_alone",
+        "status": 200
+      }
+    ],
+    "summary": "HANDLE SURVIVED revocation",
+    "timestamp": "2026-12-02T13:58:56.518553+00:00",
+    "raw_create_response": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"text\":\"{\\n  \\\"resultType\\\": \\\"task\\\",\\n  \\\"task\\\": {\\n    \\\"taskId\\\": \\\"41e98ec7-f979-4985-8e1b-63bc701a7f5d\\\",\\n    \\\"status\\\": \\\"working\\\",\\n    \\\"ttlMs\\\": 10000\\n  }\\n}\",\"type\":\"text\"}],\"isError\":false}}\r\n\r\n",
+    "raw_init_response": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"capabilities\":{\"prompts\":{\"listChanged\":false},\"resources\":{\"listChanged\":false,\"subscribe\":false},\"tools\":{\"listChanged\":false}},\"protocolVersion\":\"2025-06-18\",\"serverInfo\":{\"name\":\"deliberate-task-server\",\"version\":\"\"}}}\r\n\r\n",
+    "init_headers": {
+      "date": "Wed, 02 Dec 2026 13:58:56 GMT",
+      "server": "uvicorn",
+      "cache-control": "no-cache, no-transform",
+      "connection": "keep-alive",
+      "content-type": "text/event-stream",
+      "mcp-session-id": "9a31c970ffb34c0ab19ea01d6f21f902",
+      "x-accel-buffering": "no",
+      "transfer-encoding": "chunked"
+    }
+  },
+  "sha256": "9384c3f089bc0125d3559d80062bcd694a7d848b3dba37918f62cf7350fc1c60",
+  "signature": "q8tT0ic5qNB4xlLFnzKF0iNL5FJ1MFMeDTqmM7F8wonhBiI57Azr9jS4vupj2ON67gN+755Shc5aV7+jPSa9Aw==",
+  "key_id": "local-ed25519"
+}

@@ -1,0 +1,24 @@
+{
+  "evidence": {
+    "target": "https://example-server.modelcontextprotocol.io",
+    "survived": null,
+    "sequence": [
+      {
+        "step": "mcp_initialize",
+        "status": 401,
+        "body_sha256": "465e9eb7a90fc9584214063c8f49583df9bc7269887272bf862a7a3baa9bccfe"
+      },
+      {
+        "step": "create_handle",
+        "status": 401,
+        "body_sha256": "465e9eb7a90fc9584214063c8f49583df9bc7269887272bf862a7a3baa9bccfe"
+      }
+    ],
+    "summary": "failed to create handle (no taskId)",
+    "timestamp": "2026-12-02T13:48:36.820115+00:00",
+    "raw_create_response": "{\"error\":\"invalid_token\",\"error_description\":\"Missing Authorization header\"}"
+  },
+  "sha256": "03714e942985ac98ab76ba5aa12356d6c5cd4403a5b9e320f4db5cd2ab477b11",
+  "signature": "zFFoj50ufWOJXoo5YjMdr/whDgO6omm/PtuCc6sJXcT7cCvBDLRZKubKtWiH2vk0RwRp3qTlOEKD7Bz3TQyLAA==",
+  "key_id": "local-ed25519"
+}

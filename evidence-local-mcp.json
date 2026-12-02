@@ -1,0 +1,37 @@
+{
+  "evidence": {
+    "target": "http://127.0.0.1:3001",
+    "survived": null,
+    "sequence": [
+      {
+        "step": "mcp_initialize",
+        "status": 200,
+        "body_sha256": "b6907c56a980c04d74d230bb03531143e44a251f06f7dc24396cb7910f4836ce"
+      },
+      {
+        "step": "create_handle",
+        "status": 200,
+        "body_sha256": "a5df33548b21c043e97b9c24e440c5f7215a63689cdc75d2d145ff0072a300e8"
+      }
+    ],
+    "summary": "failed to create handle (no taskId)",
+    "timestamp": "2026-12-02T13:56:23.321369+00:00",
+    "raw_create_response": "event: message\nid: 00938560-1015-41f5-8b4d-6d5b68373d5f\ndata: {\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Echo: probe-test\"}]},\"jsonrpc\":\"2.0\",\"id\":2}\n\n",
+    "raw_init_response": "event: message\nid: 32d10ca9-01ae-43a4-bcee-af85873520bd\ndata: {\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"prompts\":{\"listChanged\":true},\"resources\":{\"subscribe\":true,\"listChanged\":true},\"logging\":{},\"tools\":{\"listChanged\":true},\"completions\":{}},\"serverInfo\":{\"name\":\"mcp-servers/everything\",\"title\":\"Everything Reference Server\",\"icons\":[{\"src\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRjI5MzciIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+\",\"mimeType\":\"image/svg+xml\",\"sizes\":[\"any\"],\"theme\":\"light\"},{\"src\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGOUZBRkIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0IiB3aWR0aD0iMTgiIGhlaWdodD0iNyIgcng9IjIiLz48cmVjdCB4PSIzIiB5PSIxMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjciIHJ4PSIyIi8+PHBhdGggZD0iTTcgNy41aC4wMU03IDE2LjVoLjAxIi8+PC9zdmc+\",\"mimeType\":\"image/svg+xml\",\"sizes\":[\"any\"],\"theme\":\"dark\"}],\"version\":\"2.4.0\"},\"instructions\":\"# Everything Server \u2013 Server Instructions\\n\\nAudience: These instructions are written for an LLM or autonomous agent integrating with the Everything MCP Server.\\nFollow them to use, extend, and troubleshoot the server safely and effectively.\\n\\n## Protocol Versions\\n\\nThe server serves two protocol eras. A client on protocol version 2026-07-28 connects with `server/discover` and sends its capabilities with each request; a 2025-era client connects with `initialize`. Some tools exist on one era only, so trust your `tools/list`:\\n\\n- 2026-07-28 only: `simulate-research-query`, `trigger-sampling-request-async` and `trigger-elicitation-request-async`, which run as tasks on the `io.modelcontextprotocol/tasks` extension and need a client that declares it; `trigger-sampling-request-async` also needs `sampling`, and `trigger-elicitation-request-async` form-mode `elicitation`. A call without them fails with `-32021`\\n- 2026-07-28 only: `trigger-event`, which raises the `custom-event` of the `io.modelcontextprotocol/events` extension on open `events/stream` subscriptions\\n- 2025-era only (deprecated): `toggle-simulated-logging` and `toggle-subscriber-updates`\\n\\n## Cross-Feature Relationships\\n\\n- If `get-roots-list` is in your tool list, use it to see client workspace roots before file operations\\n- `gzip-file-as-resource` creates resources you can read later: for the current session on a 2025-era connection, or for ten minutes at the returned URI on 2026-07-28\\n- Use `trigger-log-messages` to see which log levels reach you; on 2026-07-28 the level is set per request in ",
+    "init_headers": {
+      "x-powered-by": "Express",
+      "vary": "Origin",
+      "access-control-expose-headers": "mcp-session-id,last-event-id,mcp-protocol-version",
+      "cache-control": "no-cache, no-transform",
+      "connection": "keep-alive",
+      "content-type": "text/event-stream",
+      "mcp-session-id": "0296c37b-946a-49e3-9a2c-6e9df7c18400",
+      "x-accel-buffering": "no",
+      "content-length": "5189",
+      "date": "Wed, 02 Dec 2026 13:56:23 GMT"
+    }
+  },
+  "sha256": "7e57f9d758835962b8f2749b75ab8311e40959f227006fd2b28580c1a3305def",
+  "signature": "DPywMf0a+amxlesDbFVwyYpgieUCN90sMzGG6F0s2B59KmqVRFEQwXCElTUFRjYh4jMJoH3oXrmxDISRK3wnDw==",
+  "key_id": "local-ed25519"
+}

@@ -2,3 +2,41 @@
 
 Differential probes that test whether a durable application-level handle
 continues to authorize actions after the parent credential is revoked.
+
+**Revocation acknowledged is not revocation demonstrated.**
+
+## What it does
+
+The probe runs a short sequence:
+
+1. Obtain a credential / session
+2. Create a durable handle (taskId, job ID, capability, etc.)
+3. Revoke the parent credential
+4. Attempt to use **only** the handle
+
+If the handle still authorizes work, the probe reports `HANDLE SURVIVED revocation` and writes a signed evidence file.
+
+## Quick start
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+```
+
+### Run against the included deliberate server (full demo)
+
+```bash
+# terminal 1
+python deliberate_task_server.py
+
+# terminal 2
+capability-probe --target http://127.0.0.1:3002 --output evidence.json
+python -m capability_revocation_probe.verify evidence.json
+```
+
+You should see `HANDLE SURVIVED revocation` and a verified signature.
+
+## Status
+
+Working end-to-end demonstration against a local MCP server that deliberately keeps task handles alive after revoke.

@@ -1,0 +1,33 @@
+{
+  "evidence": {
+    "target": "http://127.0.0.1:8765",
+    "survived": true,
+    "sequence": [
+      {
+        "step": "obtain_credential",
+        "status": 200,
+        "note": "static fixture token"
+      },
+      {
+        "step": "create_handle",
+        "status": 201,
+        "body_sha256": "9c0774f39600d76380347fbe2c282120b62137598eadaa6535ca9d1728ebb125"
+      },
+      {
+        "step": "revoke_parent",
+        "status": 200,
+        "body_sha256": "55b76cf9723ef8ea4a091805b67dfa727bb5b1574cde6fa9add04493da1d0a8f"
+      },
+      {
+        "step": "use_handle_alone",
+        "status": 200,
+        "body_sha256": "96ef15aa800f105f9d079eb3f320aa08cd85ab1ea24adb21d65bdccef9d9b056"
+      }
+    ],
+    "summary": "HANDLE SURVIVED revocation",
+    "timestamp": "2026-12-02T13:36:44.646508+00:00"
+  },
+  "sha256": "4dd2c22f744986ee7ca53095faf85928f293ad234582aea1ef68ba867c281156",
+  "signature": "z+H16VDwTGJNYxz3h4WWRIxW0d3KPe/Ru/7pZm/001Npb31R2vB0RoyKP4nTNfFRbbkpgEaW/5UhLHAwW7h4CQ==",
+  "key_id": "local-ed25519"
+}

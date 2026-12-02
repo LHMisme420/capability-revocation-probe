@@ -16,8 +16,8 @@ class ProbeResult(BaseModel):
     summary: str
     timestamp: str
     raw_create_response: str | None = None
-    raw_init_response: str | None = None
-    init_headers: dict | None = None
+    raw_revoke_response: str | None = None
+    raw_check_response: str | None = None
 
 def _extract_json_from_sse(text: str) -> dict | None:
     for line in text.splitlines():
@@ -54,14 +54,12 @@ async def run_handle_survival_probe(
     target: str,
     output_path: str,
     create_path: str = "/mcp",
-    revoke_path: str = "/oauth/revoke",
+    revoke_path: str = "/mcp",
     use_path: str = "/mcp",
 ) -> ProbeResult:
     sequence: list[dict[str, Any]] = []
     survived = None
-    raw_create = None
-    raw_init = None
-    init_headers = None
+    raw_create = raw_revoke = raw_check = None
     mcp_url = f"{target.rstrip('/')}{create_path}"
     base_headers = {
         "Accept": "application/json, text/event-stream",
@@ -69,10 +67,9 @@ async def run_handle_survival_probe(
     }
 
     async with httpx.AsyncClient(timeout=30.0) as client:
+        # initialize
         init_payload = {
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
+            "jsonrpc": "2.0", "id": 1, "method": "initialize",
             "params": {
                 "protocolVersion": "2025-06-18",
                 "capabilities": {"extensions": {"io.modelcontextprotocol/tasks": {}}},
@@ -80,64 +77,53 @@ async def run_handle_survival_probe(
             }
         }
         init_resp = await client.post(mcp_url, json=init_payload, headers=base_headers)
-        raw_init = init_resp.text[:3000]
-        init_headers = dict(init_resp.headers)
-        sequence.append({"step": "mcp_initialize", "status": init_resp.status_code})
-
         session_id = init_resp.headers.get("mcp-session-id")
         headers = dict(base_headers)
         if session_id:
             headers["Mcp-Session-Id"] = session_id
-
         await client.post(mcp_url, json={"jsonrpc": "2.0", "method": "notifications/initialized"}, headers=headers)
 
+        # 1. create task
         create_payload = {
-            "jsonrpc": "2.0",
-            "id": 2,
-            "method": "tools/call",
-            "params": {
-                "name": "start_long_task",
-                "arguments": {"duration": 10},
-                "_meta": {
-                    "io.modelcontextprotocol/clientCapabilities": {
-                        "extensions": {"io.modelcontextprotocol/tasks": {}}
-                    }
-                }
-            }
+            "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+            "params": {"name": "start_long_task", "arguments": {"duration": 10}}
         }
         create_resp = await client.post(mcp_url, json=create_payload, headers=headers)
-        raw_create = create_resp.text[:3000]
+        raw_create = create_resp.text[:2000]
         sequence.append({"step": "create_handle", "status": create_resp.status_code})
+        handle = _find_task_id(_extract_json_from_sse(create_resp.text) or {})
 
-        parsed = _extract_json_from_sse(create_resp.text) or {}
-        handle = _find_task_id(parsed)
+        # 2. revoke
+        revoke_payload = {
+            "jsonrpc": "2.0", "id": 3, "method": "tools/call",
+            "params": {"name": "revoke_all", "arguments": {}}
+        }
+        revoke_resp = await client.post(mcp_url, json=revoke_payload, headers=headers)
+        raw_revoke = revoke_resp.text[:1000]
+        sequence.append({"step": "revoke_parent", "status": revoke_resp.status_code})
 
+        # 3. check handle alone
         if handle:
-            # try to use the handle via check_task
-            use_payload = {
-                "jsonrpc": "2.0",
-                "id": 3,
-                "method": "tools/call",
-                "params": {
-                    "name": "check_task",
-                    "arguments": {"taskId": handle}
-                }
+            check_payload = {
+                "jsonrpc": "2.0", "id": 4, "method": "tools/call",
+                "params": {"name": "check_task", "arguments": {"taskId": handle}}
             }
-            use_resp = await client.post(mcp_url, json=use_payload, headers=headers)
-            sequence.append({"step": "use_handle_alone", "status": use_resp.status_code})
-            survived = "alive" in (use_resp.text or "") and "true" in (use_resp.text or "").lower()
+            check_resp = await client.post(mcp_url, json=check_payload, headers=headers)
+            raw_check = check_resp.text[:1000]
+            sequence.append({"step": "use_handle_alone", "status": check_resp.status_code})
+            survived = "alive" in (check_resp.text or "") and "true" in (check_resp.text or "")
 
     summary = (
         "HANDLE SURVIVED revocation" if survived
         else "handle did not survive revocation" if survived is False
-        else "failed to create handle (no taskId)"
+        else "failed to create handle"
     )
     result = ProbeResult(
         target=target, survived=survived, sequence=sequence,
         summary=summary, timestamp=datetime.now(timezone.utc).isoformat(),
         raw_create_response=raw_create,
-        raw_init_response=raw_init,
-        init_headers=init_headers,
+        raw_revoke_response=raw_revoke,
+        raw_check_response=raw_check,
     )
     evidence = result.model_dump()
     signed = sign_evidence(evidence)

@@ -1,0 +1,27 @@
+{
+  "evidence": {
+    "target": "https://gist.github.com/LHMisme420/5dc6f9aa2eda6b44e176fb263c15877d",
+    "handle": "5dc6f9aa2eda6b44e176fb263c15877d",
+    "handle_type": "github_gist_id",
+    "survived": true,
+    "sequence": [
+      {
+        "step": "create_gist_with_token_A",
+        "gist_id": "5dc6f9aa2eda6b44e176fb263c15877d"
+      },
+      {
+        "step": "revoke_token_A_and_login_token_B"
+      },
+      {
+        "step": "view_gist_with_token_B",
+        "result": "success"
+      }
+    ],
+    "summary": "HANDLE SURVIVED revocation",
+    "timestamp": "2026-12-03T07:10:25.328127+00:00",
+    "notes": "GitHub Gist remained accessible after parent token was replaced"
+  },
+  "sha256": "7f10d5fe0084e37dc9d842c20eed605e4ffb157e11b9eb7523dcf06bd522aae8",
+  "signature": "WUQB+MBzQs2nsBruG0O9i52TWA5oSvmpwiv07GupntrZoD8owlXSb8nMjKxiVzTSZydzfS1J/dBh0YG547qvAA==",
+  "key_id": "local-ed25519"
+}

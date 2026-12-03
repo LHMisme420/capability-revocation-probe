@@ -1,0 +1,24 @@
+{
+  "evidence": {
+    "target": "http://127.0.0.1:3002",
+    "survived": null,
+    "sequence": [
+      {
+        "step": "create_handle",
+        "status": 404
+      },
+      {
+        "step": "revoke_parent",
+        "status": 404
+      }
+    ],
+    "summary": "failed to create handle",
+    "timestamp": "2026-12-02T14:09:57.615748+00:00",
+    "raw_create_response": "Not Found",
+    "raw_revoke_response": "Not Found",
+    "raw_check_response": null
+  },
+  "sha256": "d7d174db212d52fbe2fe571b799ce768bb359c5bdd2fa84c41b1277c650da179",
+  "signature": "4dkXiZ2JGYdGBBeORwcPS1a4eWDcQLHuorxSeybK4Jp49iDdH6YQy8WKeYJcBD8TVp7AuKmXVkNE3zT8P1PKCw==",
+  "key_id": "local-ed25519"
+}

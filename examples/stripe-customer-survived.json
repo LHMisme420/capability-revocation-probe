@@ -1,0 +1,18 @@
+{
+  "evidence": {
+    "target": "https://api.stripe.com/v1/customers/cus_VjzRR0KfR80VBF",
+    "handle": "cus_VjzRR0KfR80VBF",
+    "handle_type": "stripe_customer_id",
+    "survived": true,
+    "sequence": [
+      {"step": "create_customer"},
+      {"step": "revoke_key"},
+      {"step": "retrieve_with_new_key", "status": 200}
+    ],
+    "summary": "HANDLE SURVIVED revocation",
+    "timestamp": "2026-12-03T08:34:30.096068+00:00"
+  },
+  "sha256": "43a7d86a5eea00241ad744399e032caa664c499624fda5ec2cc7708ea7b85a03",
+  "signature": "6Y/8dL/pmQnzYjTBUOhY3tk/CutJDk9X46K1wik3xZ3SU9qs9W6ASxTuciZBOmc3y4c7B3q5/oGlnuuQ5WwyDA==",
+  "key_id": "local-ed25519"
+}

@@ -1,0 +1,27 @@
+{
+  "evidence": {
+    "target": "https://api.stripe.com/v1/payment_intents/pi_3UiUNdHUyP6Bm7Ij0BTLLipj",
+    "handle": "pi_3UiUNdHUyP6Bm7Ij0BTLLipj",
+    "handle_type": "stripe_payment_intent",
+    "survived": true,
+    "sequence": [
+      {
+        "step": "create_payment_intent_with_key_A",
+        "id": "pi_3UiUNdHUyP6Bm7Ij0BTLLipj"
+      },
+      {
+        "step": "roll_secret_key"
+      },
+      {
+        "step": "retrieve_with_key_B",
+        "result": "200 success"
+      }
+    ],
+    "summary": "HANDLE SURVIVED revocation",
+    "timestamp": "2026-12-03T07:50:14.454113+00:00",
+    "notes": "Stripe PaymentIntent remained accessible after secret key was rolled"
+  },
+  "sha256": "d47e71b7f3377a30fb162b67231d60dcf7e3be80fb056065e8feb06def83f601",
+  "signature": "fm4LueCeCFUJ4DLYs/mRpKU5BATYLWMZMT5+b4Tq25CaunJAogUwdxxhMWjhAF1luNo7VYU9rNoE611Y6bEqCw==",
+  "key_id": "local-ed25519"
+}
